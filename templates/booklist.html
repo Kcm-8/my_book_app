@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>책 목록</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #F5F0E8;
+        font-family: sans-serif;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 400px;
+        height: fit-content;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.25rem;
+      }
+
+      h1 {
+        font-size: 18px;
+        font-weight: 500;
+        color: #4A3728;
+      }
+
+      .home-btn {
+        font-size: 12px;
+        color: #7A5C3A;
+        border: 1px solid #C4A882;
+        border-radius: 8px;
+        padding: 5px 10px;
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .filter-label {
+        font-size: 11px;
+        color: #8C7B6E;
+        margin-bottom: 6px;
+      }
+
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .filter-btn {
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        border: 1px solid #C4A882;
+        color: #7A5C3A;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .filter-btn.active {
+        background: #7A5C3A;
+        color: #FDF6EC;
+        border-color: #7A5C3A;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #D3C9B8;
+        margin: 1rem 0;
+      }
+
+      .review-card {
+        background: #FFFDF9;
+        border: 1px solid #D3C9B8;
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+
+      .review-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #4A3728;
+        margin-bottom: 3px;
+      }
+
+      .review-meta {
+        font-size: 11px;
+        color: #8C7B6E;
+        margin-bottom: 8px;
+      }
+
+      .review-content {
+        font-size: 13px;
+        color: #6B5A4E;
+        line-height: 1.6;
+        margin-bottom: 10px;
+      }
+
+      .review-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .stars {
+        font-size: 14px;
+        color: #C4853A;
+        letter-spacing: 2px;
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: #F0E6D3;
+        color: #7A5C3A;
+      }
+
+      .badge.bad {
+        background: #F0EAE8;
+        color: #A0705A;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-bar">
+        <h1>감상평 목록</h1>
+        <a href="/home" class="home-btn">홈으로</a>
+      </div>
+
+      <div class="filter-label">장르</div>
+      <div class="filter-row" id="genre-filter">
+        <button class="filter-btn active" onclick="setGenre('', this)">전체</button>
+        <button class="filter-btn" onclick="setGenre('로맨스/애정', this)">로맨스/애정</button>
+        <button class="filter-btn" onclick="setGenre('판타지', this)">판타지</button>
+        <button class="filter-btn" onclick="setGenre('미스터리/추리/스릴러', this)">미스터리</button>
+        <button class="filter-btn" onclick="setGenre('SF/과학', this)">SF/과학</button>
+        <button class="filter-btn" onclick="setGenre('공포/호러', this)">공포/호러</button>
+        <button class="filter-btn" onclick="setGenre('모험/액션', this)">모험/액션</button>
+        <button class="filter-btn" onclick="setGenre('역사', this)">역사</button>
+        <button class="filter-btn" onclick="setGenre('에세이', this)">에세이</button>
+        <button class="filter-btn" onclick="setGenre('자기계발', this)">자기계발</button>
+        <button class="filter-btn" onclick="setGenre('기타', this)">기타</button>
+      </div>
+
+      <div class="filter-label">추천 여부</div>
+      <div class="filter-row" id="recommended-filter">
+        <button class="filter-btn active" onclick="setRecommended('', this)">전체</button>
+        <button class="filter-btn" onclick="setRecommended('true', this)">추천</button>
+        <button class="filter-btn" onclick="setRecommended('false', this)">비추천</button>
+      </div>
+
+      <hr>
+
+      {% for review in reviews %}
+      <div
+        class="review-card"
+        data-genre="{{ review.genre }}"
+        data-recommended="{{ 'true' if review.recommended else 'false' }}"
+      >
+        <div class="review-title">{{ review.title }}</div>
+        <div class="review-meta">{{ review.author }} · {{ review.user.username }} · {{ review.genre }}</div>
+        <div class="review-content">{{ review.content }}</div>
+        <div class="review-footer">
+          <span class="stars">
+            {% for i in range(review.rating) %}★{% endfor %}
+            {% for i in range(5 - review.rating) %}☆{% endfor %}
+          </span>
+          <span class="badge {% if not review.recommended %}bad{% endif %}">
+            {{ '추천' if review.recommended else '비추천' }}
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <script>
+      let selectedGenre = '';
+      let selectedRecommended = '';
+
+      function setGenre(genre, btn) {
+        selectedGenre = genre;
+        document.querySelectorAll('#genre-filter .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter();
+      }
+
+      function setRecommended(recommended, btn) {
+        selectedRecommended = recommended;
+        document.querySelectorAll('#recommended-filter .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter();
+      }
+
+      function applyFilter() {
+        const cards = document.querySelectorAll('.review-card');
+        cards.forEach(function(card) {
+          const genreMatch = selectedGenre === '' || card.dataset.genre === selectedGenre;
+          const recommendedMatch = selectedRecommended === '' || card.dataset.recommended === selectedRecommended;
+          card.style.display = (genreMatch && recommendedMatch) ? 'block' : 'none';
+        });
+      }
+    </script>
+  </body>
+</html>

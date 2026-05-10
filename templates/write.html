@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>감상평 쓰기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #F5F0E8;
+        font-family: sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        background: #FFFDF9;
+        border: 1px solid #D3C9B8;
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        width: 90%;
+        max-width: 400px;
+        height: fit-content;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+
+      h1 {
+        font-size: 18px;
+        font-weight: 500;
+        color: #4A3728;
+      }
+
+      .home-btn {
+        font-size: 12px;
+        color: #7A5C3A;
+        border: 1px solid #C4A882;
+        border-radius: 8px;
+        padding: 5px 10px;
+        background: transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .field-label {
+        font-size: 12px;
+        color: #8C7B6E;
+        margin-bottom: 5px;
+        margin-top: 12px;
+      }
+
+      input[type="text"],
+      select,
+      textarea {
+        width: 100%;
+        background: #F5F0E8;
+        border: 1px solid #D3C9B8;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+        color: #4A3728;
+        font-family: sans-serif;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      input[type="radio"] {
+        display: none;
+      }
+
+      .stars {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .stars label {
+        font-size: 28px;
+        color: #D3C9B8;
+        cursor: pointer;
+      }
+
+      input[type="radio"]:checked ~ label {
+        color: #C4853A;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 14px;
+        color: #4A3728;
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #7A5C3A;
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: #7A5C3A;
+        color: #FDF6EC;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 500;
+        margin-top: 1.5rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top-bar">
+        <h1>감상평 쓰기</h1>
+        <a href="/home" class="home-btn">홈으로</a>
+      </div>
+
+      <form action="/write" method="POST">
+        <div class="field-label">장르</div>
+        <select name="genre" required>
+          <option value="로맨스/애정">로맨스/애정</option>
+          <option value="판타지">판타지</option>
+          <option value="미스터리/추리/스릴러">미스터리/추리/스릴러</option>
+          <option value="SF/과학">SF/과학</option>
+          <option value="공포/호러">공포/호러</option>
+          <option value="모험/액션">모험/액션</option>
+          <option value="역사">역사</option>
+          <option value="에세이">에세이</option>
+          <option value="자기계발">자기계발</option>
+          <option value="기타">기타</option>
+        </select>
+
+        <div class="field-label">제목</div>
+        <input type="text" placeholder="제목" name="title" required>
+
+        <div class="field-label">저자</div>
+        <input type="text" placeholder="저자" name="author" required>
+
+        <div class="field-label">감상평</div>
+        <textarea name="content" rows="6" placeholder="감상평을 써주세요!" required></textarea>
+
+        <div class="field-label">별점</div>
+        <div class="stars">
+          <input type="radio" name="rating" value="5" id="star5" required>
+          <label for="star5">★</label>
+          <input type="radio" name="rating" value="4" id="star4">
+          <label for="star4">★</label>
+          <input type="radio" name="rating" value="3" id="star3">
+          <label for="star3">★</label>
+          <input type="radio" name="rating" value="2" id="star2">
+          <label for="star2">★</label>
+          <input type="radio" name="rating" value="1" id="star1">
+          <label for="star1">★</label>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" name="recommended" id="recommended">
+          <label for="recommended">추천</label>
+        </div>
+
+        <button type="submit" class="submit-btn">감상평 제출</button>
+      </form>
+    </div>
+  </body>
+</html>

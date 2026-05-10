@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>독서 감상</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #F5F0E8;
+        font-family: sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        background: #FFFDF9;
+        border: 1px solid #D3C9B8;
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        width: 90%;
+        max-width: 360px;
+        text-align: center;
+      }
+
+      .logo {
+        font-size: 48px;
+        color: #7A5C3A;
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 500;
+        color: #4A3728;
+        margin-bottom: 0.4rem;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #8C7B6E;
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 0.85rem;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        margin-bottom: 0.75rem;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: #7A5C3A;
+        color: #FDF6EC;
+        border: none;
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #7A5C3A;
+        border: 1px solid #C4A882;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">📒</div>
+      <h1>독서 감상</h1>
+      <p class="subtitle">친구들과 감상평을 공유해 보세요</p>
+      <a href="/write" class="btn btn-primary">감상평 쓰기</a>
+      <a href="/booklist" class="btn btn-secondary">책 목록 보기</a>
+    </div>
+  </body>
+</html>
